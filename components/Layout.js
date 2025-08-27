@@ -1,19 +1,30 @@
 import Head from 'next/head';
 import Navbar from './Navbar';
+import styles from './Layout.module.css';
 
 export default function Layout({ children }) {
   return (
-    <>
+    <div className={styles.container}>
       <Head>
-        <title>My Digital Atelier</title>
-        <meta name="description" content="A stunning portfolio built with Next.js and Tailwind CSS" />
+        <title>Your Name | Creative Developer Portfolio</title>
+        <meta name="description" content="An experimental portfolio showcasing creative and technical projects." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* We will add custom fonts here later if needed */}
       </Head>
-      <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
-        <Navbar />
-        <main className="pt-16">{children}</main>
-      </div>
-    </>
+
+      <Navbar />
+
+      <main className={styles.main}>
+        {children}
+      </main>
+
+      {/* A placeholder for the footer we might add later */}
+      {/*
+      <footer className={styles.footer}>
+        <p>© {new Date().getFullYear()} Your Name</p>
+      </footer>
+      */}
+    </div>
   );
 }

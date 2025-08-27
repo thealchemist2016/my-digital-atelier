@@ -1,0 +1,7 @@
+.container {
+  /* This class is used on the root div of the homepage.
+     We can add styles here later if needed. */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
