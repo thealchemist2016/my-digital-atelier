@@ -1,0 +1,39 @@
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem; /* More vertical padding */
+  min-height: 80vh;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  font-size: clamp(2.5rem, 8vw, 5rem); /* Responsive font size */
+  font-weight: 700;
+  max-width: 20ch; /* Limit line length for readability */
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  margin-top: 1rem;
+  max-width: 50ch;
+  color: var(--text-secondary);
+}
+
+.ctaButton {
+  margin-top: 2.5rem;
+  padding: 0.8rem 2rem;
+  background-color: var(--primary-accent);
+  color: var(--background-dark);
+  font-weight: 700;
+  border-radius: 50px; /* Fully rounded */
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
