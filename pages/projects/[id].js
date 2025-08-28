@@ -44,7 +44,7 @@ export default function ProjectPage({ project }) {
         <p className={styles.description}>{project.description}</p>
 
         <div className={styles.backLink}>
-            <Link href="/#projects">
+            <Link href="/#projects" legacyBehavior>
                 <a>&larr; Back to all projects</a>
             </Link>
         </div>

@@ -37,10 +37,3 @@
   font-size: 1.5rem;
   margin-bottom: 0.5rem;
 }
-
-.projectLink,
-.projectLink:visited {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
