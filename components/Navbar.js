@@ -14,19 +14,19 @@ export default function Navbar() {
     >
       <div className={styles.navContent}>
         <div className={styles.logo}>
-          <Link href="/">
-            YN.
+          <Link href="/" legacyBehavior>
+            <a>YN.</a>
           </Link>
         </div>
         <div className={styles.navLinks}>
-          <Link href="#projects" className={router.asPath === '#projects' ? styles.active : ''}>
-            Projects
+          <Link href="#projects" legacyBehavior>
+            <a className={router.asPath === '#projects' ? styles.active : ''}>Projects</a>
           </Link>
-          <Link href="#about" className={router.asPath === '#about' ? styles.active : ''}>
-            About
+          <Link href="#about" legacyBehavior>
+            <a className={router.asPath === '#about' ? styles.active : ''}>About</a>
           </Link>
-          <Link href="#contact" className={router.asPath === '#contact' ? styles.active : ''}>
-            Contact
+          <Link href="#contact" legacyBehavior>
+            <a className={router.asPath === '#contact' ? styles.active : ''}>Contact</a>
           </Link>
         </div>
       </div>
