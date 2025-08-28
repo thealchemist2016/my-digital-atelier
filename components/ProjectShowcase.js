@@ -58,9 +58,7 @@ export default function ProjectShowcase() {
       <div className={styles.grid}>
         {projects.map((project, index) => (
           <Link href={`/projects/${index}`} key={index}>
-            <a className={styles.projectLink}>
-              <ProjectCard project={project} />
-            </a>
+            <ProjectCard project={project} />
           </Link>
         ))}
       </div>
