@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
-  return (
+  const router = useRouter();
+    return (
     <motion.nav
       className={styles.navbar}
       initial={{ y: -100 }}
@@ -17,9 +19,15 @@ export default function Navbar() {
           </Link>
         </div>
         <div className={styles.navLinks}>
-          <Link href="#projects">Projects</Link>
-          <Link href="#about">About</Link>
-          <Link href="#contact">Contact</Link>
+          <Link href="#projects" className={router.asPath === '#projects' ? styles.active : ''}>
+            Projects
+          </Link>
+          <Link href="#about" className={router.asPath === '#about' ? styles.active : ''}>
+            About
+          </Link>
+          <Link href="#contact" className={router.asPath === '#contact' ? styles.active : ''}>
+            Contact
+          </Link>
         </div>
       </div>
     </motion.nav>
