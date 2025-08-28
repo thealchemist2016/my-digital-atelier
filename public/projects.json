@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Project One",
+    "description": "A brief description of the first project, highlighting the technologies used and the problems solved.",
+    "image": "https://via.placeholder.com/400x300.png?text=Project+One"
+  },
+  {
+    "title": "Project Two",
+    "description": "A detailed overview of the second project, focusing on its unique features and design philosophy.",
+    "image": "https://via.placeholder.com/400x300.png?text=Project+Two"
+  }
+]
