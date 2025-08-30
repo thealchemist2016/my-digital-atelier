@@ -1,6 +1,7 @@
 import Hero from '../components/Hero';
 import ProjectShowcase from '../components/ProjectShowcase';
 import AboutSection from '../components/AboutSection';
+import ContactSection from '../components/ContactSection';
 import styles from '../styles/Home.module.css';
 
 export default function Home() {
@@ -9,7 +10,7 @@ export default function Home() {
       <Hero />
       <ProjectShowcase />
       <AboutSection />
-      {/* A placeholder for the contact section we will build later */}
+      <ContactSection />
     </div>
   );
 }
