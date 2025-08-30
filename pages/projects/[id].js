@@ -6,8 +6,8 @@ import styles from '../../styles/ProjectDetail.module.css';
 
 // This function tells Next.js which paths to pre-render
 export async function getStaticPaths() {
-  const paths = projects.map((project, index) => ({
-    params: { id: index.toString() },
+  const paths = projects.map((project) => ({
+    params: { id: project.id },
   }));
 
   return { paths, fallback: false };
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 // This function fetches the data for a specific project
 export async function getStaticProps({ params }) {
-  const project = projects[params.id];
+  const project = projects.find((p) => p.id === params.id);
   return {
     props: {
       project,
