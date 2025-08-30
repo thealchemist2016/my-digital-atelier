@@ -1,12 +1,17 @@
 [
   {
-    "title": "Project One",
-    "description": "A brief description of the first project, highlighting the technologies used and the problems solved.",
-    "image": "https://via.placeholder.com/400x300.png?text=Project+One"
+    "title": "E-commerce REST API",
+    "description": "A comprehensive REST API for an e-commerce platform. Features include user authentication, product catalog management, order processing, and payment integration with Stripe. Built with Node.js, Express, and MongoDB.",
+    "image": "https://via.placeholder.com/400x300.png?text=E-commerce+API"
   },
   {
-    "title": "Project Two",
-    "description": "A detailed overview of the second project, focusing on its unique features and design philosophy.",
-    "image": "https://via.placeholder.com/400x300.png?text=Project+Two"
+    "title": "Real-time Chat Application",
+    "description": "A scalable, real-time chat service using WebSockets. The backend, built with Python and Django Channels, manages user connections, message broadcasting, and chat room persistence in a PostgreSQL database.",
+    "image": "https://via.placeholder.com/400x300.png?text=Real-time+Chat"
+  },
+  {
+    "title": "Cloud Data Processing Pipeline",
+    "description": "An automated data processing pipeline on AWS. It uses Lambda functions to process uploaded files from an S3 bucket, stores metadata in DynamoDB, and triggers notifications via SNS. Infrastructure is managed with Terraform.",
+    "image": "https://via.placeholder.com/400x300.png?text=Cloud+Pipeline"
   }
 ]

@@ -39,10 +39,10 @@ export default function AboutSection() {
       </motion.h2>
       <motion.div className={styles.content} variants={itemVariants}>
         <p>
-          I'm a front-end developer with a passion for crafting engaging and performant web experiences.
-          I love turning complex problems into simple, beautiful, and intuitive solutions. My journey into tech
-          started with a fascination for user interfaces, and I've since honed my skills in React, Next.js, and
-          various other front-end technologies. I am also very interested in UI/UX design.
+          I'm a backend developer dedicated to building robust, scalable, and efficient applications.
+          My passion lies in solving complex problems, architecting resilient systems, and creating the powerful
+          server-side logic that drives modern web experiences. I have a strong foundation in database design,
+          API development, and cloud infrastructure.
         </p>
 
 

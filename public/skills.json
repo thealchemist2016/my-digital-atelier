@@ -1,10 +1,12 @@
 [
-  "JavaScript (ES6+)",
-  "React",
-  "Next.js",
+  "Python",
+  "Django",
   "Node.js",
-  "HTML5 & CSS3",
-  "Framer Motion",
-  "Git & GitHub",
-  "Jest"
+  "Express.js",
+  "PostgreSQL",
+  "MongoDB",
+  "Docker",
+  "AWS (EC2, S3, RDS)",
+  "REST APIs",
+  "GraphQL"
 ]
