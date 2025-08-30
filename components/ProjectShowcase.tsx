@@ -2,7 +2,14 @@ import Link from 'next/link';
 import styles from './ProjectShowcase.module.css';
 import { useEffect, useState } from 'react';
 
-function ProjectCard({ project }) {
+interface ProjectType {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+}
+
+function ProjectCard({ project }: { project: ProjectType }) {
   return (
     <div className={styles.projectCard}>
       <img
@@ -19,7 +26,7 @@ function ProjectCard({ project }) {
 }
 
 export default function ProjectShowcase() {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState<ProjectType[]>([]);
 
   useEffect(() => {
     async function loadProjects() {

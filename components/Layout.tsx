@@ -1,8 +1,13 @@
 import Head from 'next/head';
 import Navbar from './Navbar';
 import styles from './Layout.module.css';
+import { ReactNode } from 'react';
 
-export default function Layout({ children }) {
+interface LayoutProps {
+  children: ReactNode;
+}
+
+export default function Layout({ children }: LayoutProps) {
   return (
     <div className={styles.container}>
       <Head>
