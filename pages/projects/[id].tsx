@@ -3,19 +3,38 @@ import Head from 'next/head';
 import Link from 'next/link';
 import projects from '../../public/projects.json';
 import styles from '../../styles/ProjectDetail.module.css';
+import { GetStaticProps, GetStaticPaths } from 'next';
+
+interface ProjectType {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+}
+
+interface ProjectPageProps {
+  project: ProjectType;
+}
 
 // This function tells Next.js which paths to pre-render
-export async function getStaticPaths() {
-  const paths = projects.map((project, index) => ({
-    params: { id: index.toString() },
+export const getStaticPaths: GetStaticPaths = async () => {
+  const paths = projects.map((project) => ({
+    params: { id: project.id },
   }));
 
   return { paths, fallback: false };
 }
 
 // This function fetches the data for a specific project
-export async function getStaticProps({ params }) {
-  const project = projects[params.id];
+export const getStaticProps: GetStaticProps<ProjectPageProps, { id: string }> = async ({ params }) => {
+  const project = projects.find((p) => p.id === params?.id);
+
+  if (!project) {
+    return {
+      notFound: true,
+    };
+  }
+
   return {
     props: {
       project,
@@ -24,7 +43,7 @@ export async function getStaticProps({ params }) {
 }
 
 // The page component
-export default function ProjectPage({ project }) {
+export default function ProjectPage({ project }: ProjectPageProps) {
   const router = useRouter();
 
   if (router.isFallback) {

@@ -1,12 +1,14 @@
 [
   {
-    "title": "Project One",
-    "description": "A brief description of the first project, highlighting the technologies used and the problems solved.",
-    "image": "https://via.placeholder.com/400x300.png?text=Project+One"
+    "id": "group-project",
+    "title": "Music Distribution Platform",
+    "description": "A full-stack application built with the MERN stack that allows artists to upload and manage their music releases.",
+    "image": "https://raw.githubusercontent.com/thealchemist2016/group-project/master/upscalemedia-transformed.png"
   },
   {
-    "title": "Project Two",
-    "description": "A detailed overview of the second project, focusing on its unique features and design philosophy.",
-    "image": "https://via.placeholder.com/400x300.png?text=Project+Two"
+    "id": "camera-app",
+    "title": "Mobile Camera Application",
+    "description": "A cross-platform mobile app for taking and storing photos, built with Cordova.",
+    "image": "https://raw.githubusercontent.com/thealchemist2016/CameraApp/master/original-97cd306b399d89ccc4c2663e62dbc87e.webp"
   }
 ]

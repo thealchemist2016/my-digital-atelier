@@ -1,44 +1,32 @@
 import Link from 'next/link';
 import styles from './ProjectShowcase.module.css';
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 
-function ProjectCard({ project }) {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+interface ProjectType {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+}
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
+function ProjectCard({ project }: { project: ProjectType }) {
   return (
-    <motion.div
-      ref={ref}
-      className={styles.projectCard}
-      variants={cardVariants}
-      initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
-    >
+    <div className={styles.projectCard}>
       <img
         src={project.image}
         alt={project.title}
         className={styles.projectImage}
       />
-
       <div className={styles.projectDetails}>
         <h3 className={styles.projectTitle}>{project.title}</h3>
         <p>{project.description}</p>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export default function ProjectShowcase() {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState<ProjectType[]>([]);
 
   useEffect(() => {
     async function loadProjects() {
@@ -50,14 +38,12 @@ export default function ProjectShowcase() {
     loadProjects();
   }, []);
 
-  if (!projects.length) return <p>Loading projects...</p>;
-  
   return (
     <section className={styles.section} id="projects">
       <h2 className={styles.title}>Selected Works</h2>
       <div className={styles.grid}>
-        {projects.map((project, index) => (
-          <Link href={`/projects/${index}`} key={index}>
+        {projects.map((project) => (
+          <Link href={`/projects/${project.id}`} key={project.id}>
             <ProjectCard project={project} />
           </Link>
         ))}
