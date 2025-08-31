@@ -60,3 +60,8 @@
   gap: 1rem;
   justify-content: flex-end;
 }
+
+.errorMessage {
+  color: #ff4d4d; /* A reddish color for errors */
+  text-align: center;
+}

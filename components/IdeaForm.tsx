@@ -1,6 +1,8 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import styles from './IdeaForm.module.css';
 
+type SubmissionStatus = 'success' | 'error' | null;
+
 export default function IdeaForm() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -8,9 +10,16 @@ export default function IdeaForm() {
     name: '',
     email: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus>(null);
 
   const nextStep = () => setStep(step + 1);
   const prevStep = () => setStep(step - 1);
+  const resetForm = () => {
+    setStep(1);
+    setFormData({ idea: '', name: '', email: '' });
+    setSubmissionStatus(null);
+  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -20,27 +29,32 @@ export default function IdeaForm() {
     }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
 
-    const { idea, name, email } = formData;
+    try {
+      const response = await fetch('/api/ideas', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
 
-    // TODO: Replace with your actual email address
-    const recipientEmail = 'your-email@example.com';
-    const subject = `New App Idea from ${name}`;
-    const body = `
-      New app idea submission from your portfolio:
+      if (!response.ok) {
+        throw new Error('Something went wrong');
+      }
 
-      Name: ${name}
-      Email: ${email}
-
-      Idea:
-      ${idea}
-    `;
-
-    const mailtoLink = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoLink;
+      setSubmissionStatus('success');
+      nextStep();
+    } catch (error) {
+      console.error(error);
+      setSubmissionStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   switch (step) {
@@ -55,8 +69,9 @@ export default function IdeaForm() {
             onChange={handleChange}
             placeholder="Describe your idea here..."
             className={styles.textarea}
+            required
           />
-          <button onClick={nextStep} className={styles.button}>Next</button>
+          <button onClick={nextStep} className={styles.button} disabled={!formData.idea}>Next</button>
         </div>
       );
     case 2:
@@ -71,6 +86,7 @@ export default function IdeaForm() {
             onChange={handleChange}
             placeholder="Your Name"
             className={styles.input}
+            required
           />
           <input
             type="email"
@@ -79,10 +95,11 @@ export default function IdeaForm() {
             onChange={handleChange}
             placeholder="Your Email"
             className={styles.input}
+            required
           />
           <div className={styles.buttonGroup}>
             <button onClick={prevStep} className={styles.buttonSecondary}>Back</button>
-            <button onClick={nextStep} className={styles.button}>Next</button>
+            <button onClick={nextStep} className={styles.button} disabled={!formData.name || !formData.email}>Next</button>
           </div>
         </div>
       );
@@ -95,10 +112,21 @@ export default function IdeaForm() {
             <strong>Name:</strong><p>{formData.name}</p>
             <strong>Email:</strong><p>{formData.email}</p>
           </div>
+          {submissionStatus === 'error' && <p className={styles.errorMessage}>Something went wrong. Please try again.</p>}
           <div className={styles.buttonGroup}>
-            <button onClick={prevStep} className={styles.buttonSecondary}>Back</button>
-            <button onClick={handleSubmit} className={styles.button}>Submit</button>
+            <button onClick={prevStep} className={styles.buttonSecondary} disabled={isSubmitting}>Back</button>
+            <button onClick={handleSubmit} className={styles.button} disabled={isSubmitting}>
+              {isSubmitting ? 'Submitting...' : 'Submit'}
+            </button>
           </div>
+        </div>
+      );
+    case 4:
+      return (
+        <div className={styles.formStep}>
+          <h2>Thank You!</h2>
+          <p>Your idea has been submitted successfully. I'll be in touch soon!</p>
+          <button onClick={resetForm} className={styles.button}>Submit another idea</button>
         </div>
       );
     default:
