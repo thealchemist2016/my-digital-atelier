@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import clientPromise from '../../lib/mongodb';
+import fs from 'fs/promises';
+import path from 'path';
 
 export default async function handler(
   req: NextApiRequest,
@@ -14,19 +15,24 @@ export default async function handler(
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
-      const client = await clientPromise;
-      const db = client.db(process.env.MONGODB_DB);
-
       const newIdea = {
+        id: new Date().toISOString(), // Add a unique ID
         idea,
         name,
         email,
         createdAt: new Date(),
       };
 
-      const result = await db.collection('ideas').insertOne(newIdea);
+      const filePath = path.join(process.cwd(), 'data', 'ideas.json');
 
-      res.status(201).json({ message: 'Idea submitted successfully!', insertedId: result.insertedId });
+      const fileData = await fs.readFile(filePath, 'utf-8');
+      const data = JSON.parse(fileData);
+
+      data.push(newIdea);
+
+      await fs.writeFile(filePath, JSON.stringify(data, null, 2));
+
+      res.status(201).json({ message: 'Idea submitted successfully!', idea: newIdea });
     } catch (e) {
       console.error(e);
       res.status(500).json({ message: 'Something went wrong' });
