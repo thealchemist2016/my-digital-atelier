@@ -1,31 +1,9 @@
 [
   {
-    "id": "2025-09-01T05:25:38.853Z",
-    "idea": "A revolutionary new social media app for cats.",
-    "name": "Mr. Whiskers",
-    "email": "mr.whiskers@example.com",
-    "createdAt": "2025-09-01T05:25:38.853Z"
-  },
-  {
-<<<<<<< HEAD
-    "id": "2025-09-01T06:40:50.330Z",
-    "idea": "ytest",
-    "name": "Michael Byrd",
-    "email": "greenj3819@gmail.com",
-    "createdAt": "2025-09-01T06:40:50.330Z"
-  },
-  {
-    "id": "2025-09-01T06:42:08.947Z",
+    "id": "2025-09-02T02:24:22.064Z",
     "idea": "test",
-    "name": "Michael Byrd",
-    "email": "greenj3819@gmail.com",
-    "createdAt": "2025-09-01T06:42:08.947Z"
-=======
-    "id": "2025-09-01T10:49:47.665Z",
-    "idea": "A portfolio that is also a product.",
-    "name": "Michael",
-    "email": "michael@example.com",
-    "createdAt": "2025-09-01T10:49:47.665Z"
->>>>>>> 762f20386b3b5bd68416d8d2823a7e5003a74c5d
+    "name": "test",
+    "email": "mbyrd405@gmail.com",
+    "createdAt": "2025-09-02T02:24:22.064Z"
   }
 ]
