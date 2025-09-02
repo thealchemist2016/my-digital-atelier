@@ -62,3 +62,36 @@
     transform: scaleX(1);
     transform-origin: bottom left;
 }
+
+.authButtons {
+  display: flex;
+  gap: 1rem;
+}
+
+.button {
+  background-color: var(--primary-accent);
+  color: var(--background-dark);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.button:hover {
+  background-color: var(--primary-accent-hover);
+}
+
+.buttonSecondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.buttonSecondary:hover {
+  background-color: var(--border-color);
+}
