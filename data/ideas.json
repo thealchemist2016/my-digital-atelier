@@ -5,5 +5,32 @@
     "name": "test",
     "email": "mbyrd405@gmail.com",
     "createdAt": "2025-09-02T02:24:22.064Z"
+  },
+  {
+    "id": "2025-09-02T19:35:41.963Z",
+    "idea": "A fantastic new social media app",
+    "name": "Jules",
+    "email": "jules@example.com",
+    "projectType": "Mobile App",
+    "budget": 25000,
+    "features": [
+      "User Accounts",
+      "Dashboard",
+      "API Integration"
+    ],
+    "createdAt": "2025-09-02T19:35:41.963Z"
+  },
+  {
+    "id": "2025-09-02T19:36:36.921Z",
+    "idea": "A portfolio that is also a product.",
+    "name": "Michael",
+    "email": "michael@example.com",
+    "projectType": "Web App",
+    "budget": 5000,
+    "features": [
+      "User Accounts",
+      "Dashboard"
+    ],
+    "createdAt": "2025-09-02T19:36:36.921Z"
   }
 ]
