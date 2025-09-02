@@ -1,6 +1,7 @@
 [
   {
     "email": "test@example.com",
-    "password": "password123"
+    "password": "password123",
+    "wakatimeApiKey": "my-secret-wakatime-api-key"
   }
 ]
