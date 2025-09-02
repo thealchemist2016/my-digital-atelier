@@ -1,4 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { getIronSession } from 'iron-session';
+import { sessionOptions } from '../../../lib/session';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -17,8 +19,13 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  // In a real app, you would get the user ID from the session
-  const userId = 'test@example.com'; // Hardcoded for now
+  const session = await getIronSession(req, res, sessionOptions);
+
+  if (!session.user?.isAuthenticated) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  const userId = session.user.email;
 
   if (req.method === 'GET') {
     try {
@@ -48,6 +55,7 @@ export default async function handler(
         await saveUsers(users);
         res.status(200).json({ message: 'API key saved successfully' });
       } else {
+        // This case should not happen if the user is authenticated
         res.status(404).json({ message: 'User not found' });
       }
     } catch (error) {

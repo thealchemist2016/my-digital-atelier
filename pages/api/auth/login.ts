@@ -1,4 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { getIronSession } from 'iron-session';
+import { sessionOptions } from '../../../lib/session';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -27,7 +29,12 @@ export default async function handler(
     );
 
     if (user) {
-      // In a real app, you'd create a session/token here
+      const session = await getIronSession(req, res, sessionOptions);
+      session.user = {
+        email: user.email,
+        isAuthenticated: true,
+      };
+      await session.save();
       res.status(200).json({ message: 'Login successful' });
     } else {
       res.status(401).json({ message: 'Invalid credentials' });
