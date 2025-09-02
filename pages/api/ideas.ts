@@ -8,10 +8,10 @@ export default async function handler(
 ) {
   if (req.method === 'POST') {
     try {
-      const { idea, name, email } = req.body;
+      const { idea, name, email, projectType, budget, features } = req.body;
 
       // Basic validation
-      if (!idea || !name || !email) {
+      if (!idea || !name || !email || !projectType) {
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
@@ -20,6 +20,9 @@ export default async function handler(
         idea,
         name,
         email,
+        projectType,
+        budget,
+        features,
         createdAt: new Date(),
       };
 
