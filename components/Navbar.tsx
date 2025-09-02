@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
-  const { isAuthenticated, logout } = useAuth();
+  const { user, logout, isLoading } = useAuth();
 
   return (
     <motion.nav
@@ -20,7 +20,9 @@ export default function Navbar() {
           </Link>
         </div>
         <div className={styles.authButtons}>
-          {isAuthenticated ? (
+          {isLoading ? (
+            <div>Loading...</div>
+          ) : user?.isAuthenticated ? (
             <>
               <Link href="/profile" legacyBehavior>
                 <a className={styles.button}>Profile</a>
