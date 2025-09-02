@@ -46,3 +46,12 @@
   justify-content: center;
   align-items: center;
 }
+
+.errorContainer {
+  padding: 2rem;
+  background-color: var(--error-background-color);
+  border: 1px solid var(--error-color);
+  color: var(--error-color);
+  border-radius: 8px;
+  text-align: center;
+}
