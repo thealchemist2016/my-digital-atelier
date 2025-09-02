@@ -21,9 +21,14 @@ export default function Navbar() {
         </div>
         <div className={styles.authButtons}>
           {isAuthenticated ? (
-            <button onClick={logout} className={styles.buttonSecondary}>
-              Logout
-            </button>
+            <>
+              <Link href="/profile" legacyBehavior>
+                <a className={styles.button}>Profile</a>
+              </Link>
+              <button onClick={logout} className={styles.buttonSecondary}>
+                Logout
+              </button>
+            </>
           ) : (
             <Link href="/login" legacyBehavior>
               <a className={styles.button}>Login</a>
