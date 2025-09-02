@@ -1,10 +1,13 @@
 import Dashboard from '../components/Dashboard';
 import styles from '../styles/Home.module.css';
+import withAuth from '../hoc/withAuth';
 
-export default function Home() {
+function Home() {
   return (
     <div className={styles.container}>
       <Dashboard />
     </div>
   );
 }
+
+export default withAuth(Home);

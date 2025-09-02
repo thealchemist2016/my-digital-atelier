@@ -1,0 +1,15 @@
+.container {
+  padding: 2rem;
+}
+
+.settingsSection {
+  margin-top: 2rem;
+  padding: 2rem;
+  background-color: var(--background-light);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.settingsSection h2 {
+  margin-bottom: 1rem;
+}

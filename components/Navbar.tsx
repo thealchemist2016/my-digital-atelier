@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useAuth } from '../context/AuthContext';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
+  const { isAuthenticated, logout } = useAuth();
+
   return (
     <motion.nav
       className={styles.navbar}
@@ -17,8 +20,20 @@ export default function Navbar() {
           </Link>
         </div>
         <div className={styles.authButtons}>
-          <button className={styles.button}>Login</button>
-          <button className={styles.buttonSecondary}>Logout</button>
+          {isAuthenticated ? (
+            <>
+              <Link href="/profile" legacyBehavior>
+                <a className={styles.button}>Profile</a>
+              </Link>
+              <button onClick={logout} className={styles.buttonSecondary}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link href="/login" legacyBehavior>
+              <a className={styles.button}>Login</a>
+            </Link>
+          )}
         </div>
       </div>
     </motion.nav>
