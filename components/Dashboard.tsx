@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import styles from './Dashboard.module.css';
 import WakaTimeStats from './WakaTimeStats';
 import ProjectList from './ProjectList';
@@ -69,7 +70,6 @@ export default function Dashboard() {
     return acc;
   }, [] as { name: string; text: string; total_seconds: number }[]);
 
-  // This is a simplified text update, a proper function would be better
   if(allProjects){
     allProjects.forEach(p => {
         const hours = Math.floor(p.total_seconds / 3600);
@@ -78,13 +78,44 @@ export default function Dashboard() {
     });
   }
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+    },
+  };
+
 
   return (
-    <div className={styles.container}>
-      <h1>My Digital Atelier</h1>
-      <p>Welcome to your developer dashboard.</p>
-      <WakaTimeStats data={wakaData} loading={isLoading} error={error} />
-      {allProjects && <ProjectList projects={allProjects} />}
-    </div>
+    <motion.div
+      className={styles.container}
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      <header className={styles.header}>
+        <motion.h1 variants={itemVariants} className={styles.glitchTitle}>My Digital Atelier</motion.h1>
+        <motion.p variants={itemVariants}>Welcome to your developer dashboard.</motion.p>
+      </header>
+
+      <motion.div className={styles.mainContent} variants={itemVariants}>
+        <WakaTimeStats data={wakaData} loading={isLoading} error={error} />
+      </motion.div>
+
+      <motion.div className={styles.sideContent} variants={itemVariants}>
+        {allProjects && <ProjectList projects={allProjects} />}
+      </motion.div>
+    </motion.div>
   );
 }
