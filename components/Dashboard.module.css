@@ -75,3 +75,18 @@
 .sideContent {
     grid-area: aside;
 }
+
+.downloadButton {
+  background-color: var(--secondary-accent);
+  color: var(--text-primary);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  margin-left: auto;
+}
+
+.downloadButton:hover {
+  background-color: #6a4ada; /* A slightly lighter violet for hover */
+}

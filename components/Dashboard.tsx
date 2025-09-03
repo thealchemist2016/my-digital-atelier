@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 import styles from './Dashboard.module.css';
 import WakaTimeStats from './WakaTimeStats';
 import ProjectList from './ProjectList';
@@ -33,6 +35,7 @@ export default function Dashboard() {
   const [wakaData, setWakaData] = useState<WakaTimeData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const dashboardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -78,6 +81,20 @@ export default function Dashboard() {
     });
   }
 
+  const handleDownloadPdf = () => {
+    const input = dashboardRef.current;
+    if (input) {
+      html2canvas(input).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save('dashboard-report.pdf');
+      });
+    }
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -103,10 +120,12 @@ export default function Dashboard() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
+      ref={dashboardRef}
     >
       <header className={styles.header}>
         <motion.h1 variants={itemVariants} className={styles.glitchTitle}>My Digital Atelier</motion.h1>
         <motion.p variants={itemVariants}>Welcome to your developer dashboard.</motion.p>
+        <button onClick={handleDownloadPdf} className={styles.downloadButton}>Download Report</button>
       </header>
 
       <motion.div className={styles.mainContent} variants={itemVariants}>
