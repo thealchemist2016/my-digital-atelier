@@ -5,6 +5,7 @@ import html2canvas from 'html2canvas';
 import styles from './Dashboard.module.css';
 import WakaTimeStats from './WakaTimeStats';
 import ProjectList from './ProjectList';
+import IdeaList from './IdeaList';
 
 interface WakaTimeData {
   data: {
@@ -30,9 +31,16 @@ interface WakaTimeData {
   };
 }
 
+interface Idea {
+  id: string;
+  idea: string;
+  projectType: string;
+  createdAt: string;
+}
 
 export default function Dashboard() {
   const [wakaData, setWakaData] = useState<WakaTimeData | null>(null);
+  const [ideas, setIdeas] = useState<Idea[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const dashboardRef = useRef<HTMLDivElement>(null);
@@ -40,13 +48,26 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('/api/wakatime');
-        if (!response.ok) {
-          const errorData = await response.json();
+        const [wakaResponse, ideasResponse] = await Promise.all([
+          fetch('/api/wakatime'),
+          fetch('/api/ideas'),
+        ]);
+
+        if (!wakaResponse.ok) {
+          const errorData = await wakaResponse.json();
           throw new Error(errorData.message || 'Failed to fetch WakaTime data');
         }
-        const data = await response.json();
-        setWakaData(data);
+        if (!ideasResponse.ok) {
+            const errorData = await ideasResponse.json();
+            throw new Error(errorData.message || 'Failed to fetch ideas');
+        }
+
+        const wakaData = await wakaResponse.json();
+        const ideasData = await ideasResponse.json();
+
+        setWakaData(wakaData);
+        setIdeas(ideasData);
+
       } catch (err) {
         if (err instanceof Error) {
             setError(err.message);
@@ -134,6 +155,7 @@ export default function Dashboard() {
 
       <motion.div className={styles.sideContent} variants={itemVariants}>
         {allProjects && <ProjectList projects={allProjects} />}
+        <IdeaList ideas={ideas} />
       </motion.div>
     </motion.div>
   );
