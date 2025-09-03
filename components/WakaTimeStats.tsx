@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import styles from './WakaTimeStats.module.css';
 import ActivityChart from './ActivityChart';
 
@@ -21,35 +20,13 @@ interface WakaTimeData {
   };
 }
 
-export default function WakaTimeStats() {
-  const [data, setData] = useState<WakaTimeData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+interface WakaTimeStatsProps {
+    data: WakaTimeData | null;
+    loading: boolean;
+    error: string | null;
+}
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch('/api/wakatime');
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.message || 'Failed to fetch WakaTime data');
-        }
-        const wakaData = await response.json();
-        setData(wakaData);
-      } catch (err) {
-        if (err instanceof Error) {
-            setError(err.message);
-        } else {
-            setError('An unknown error occurred');
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
+export default function WakaTimeStats({ data, loading, error }: WakaTimeStatsProps) {
   if (loading) {
     return <div className={styles.container}>Loading WakaTime stats...</div>;
   }
