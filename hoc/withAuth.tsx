@@ -7,15 +7,15 @@ const withAuth = <P extends object>(WrappedComponent: React.ComponentType<P>) =>
     const { user, isLoading } = useAuth();
     const router = useRouter();
 
-    useEffect(() => {
-      if (!isLoading && !user?.isAuthenticated) {
-        router.replace('/login');
-      }
-    }, [user, isLoading, router]);
+    // useEffect(() => {
+    //   if (!isLoading && !user?.isAuthenticated) {
+    //     router.replace('/login');
+    //   }
+    // }, [user, isLoading, router]);
 
-    if (isLoading || !user?.isAuthenticated) {
-      return <div>Loading...</div>; // or a spinner component
-    }
+    // if (isLoading || !user?.isAuthenticated) {
+    //   return <div>Loading...</div>; // or a spinner component
+    // }
 
     return <WrappedComponent {...props} />;
   };
