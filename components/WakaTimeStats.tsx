@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import styles from './WakaTimeStats.module.css';
+import ActivityChart from './ActivityChart';
 
 interface WakaTimeData {
   data: {
@@ -11,6 +12,7 @@ interface WakaTimeData {
       total_seconds: number;
     };
     range: {
+      date: string;
       text: string;
     }
   }[];
@@ -56,10 +58,12 @@ export default function WakaTimeStats() {
     return <div className={styles.errorContainer}>Error: {error}</div>;
   }
 
-  // The summaries endpoint returns an array of daily summaries.
-  // We need to find the cumulative total for the last 7 days.
-  const last7DaysTotal = data?.cumulative_total.text;
-  const todayTotal = data?.data[data.data.length - 1]?.grand_total.text;
+  if (!data) {
+    return <div className={styles.container}>No data available.</div>;
+  }
+
+  const last7DaysTotal = data.cumulative_total.text;
+  const todayTotal = data.data[data.data.length - 1]?.grand_total.text;
 
 
   return (
@@ -79,9 +83,7 @@ export default function WakaTimeStats() {
           <p>-- hrs -- mins</p> {/* Note: API call is for last 7 days only */}
         </div>
       </div>
-      <div className={styles.chartPlaceholder}>
-        <p>Activity chart will be here</p>
-      </div>
+      <ActivityChart data={data.data} />
     </div>
   );
 }
