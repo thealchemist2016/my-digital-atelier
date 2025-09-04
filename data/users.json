@@ -2,6 +2,6 @@
   {
     "email": "test@example.com",
     "password": "password123",
-
+    "wakatimeApiKey": "fake-api-key"
   }
 ]
