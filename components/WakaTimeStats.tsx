@@ -1,3 +1,4 @@
+"use client";
 import styles from './WakaTimeStats.module.css';
 import ActivityChart from './ActivityChart';
 

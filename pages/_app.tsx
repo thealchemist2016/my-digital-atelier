@@ -2,11 +2,12 @@ import '../styles/globals.css';
 import Layout from '../components/Layout';
 import type { AppContext, AppProps } from 'next/app';
 import { AuthProvider } from '../context/AuthContext';
-import { getIronSession } from 'iron-session';
+import { getIronSession, IronSession } from 'iron-session';
 import { sessionOptions } from '../lib/session';
 import App from 'next/app';
+import { User } from '../types';
 
-function MyApp({ Component, pageProps }: AppProps & { user: any }) {
+function MyApp({ Component, pageProps }: AppProps & { user: User | null }) {
   return (
     <AuthProvider initialUser={pageProps.user}>
       <Layout>
@@ -21,7 +22,11 @@ MyApp.getInitialProps = async (appContext: AppContext) => {
   const { ctx } = appContext;
 
   if (ctx.req) {
-    const session = await getIronSession(ctx.req as any, ctx.res as any, sessionOptions);
+    const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
+      ctx.req as any,
+      ctx.res as any,
+      sessionOptions
+    );
     return {
       ...appProps,
       pageProps: {
