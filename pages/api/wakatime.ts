@@ -1,5 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-
+import { getIronSession, IronSession } from 'iron-session';
+import { sessionOptions } from '../../lib/session';
+import { getUserWakaTimeApiKey } from '../../lib/db';
+import { User } from '../../types';
 
 export default async function handler(
   req: NextApiRequest,
@@ -10,12 +13,21 @@ export default async function handler(
     return res.status(405).end(`Method ${req.method} Not Allowed`);
   }
 
-
+  const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
+    req,
+    res,
+    sessionOptions
+  );
   if (!session.user?.isAuthenticated) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 
   try {
+    const WAKATIME_API_KEY = await getUserWakaTimeApiKey(session.user.email);
+
+    if (!WAKATIME_API_KEY) {
+      return res.status(400).json({ message: 'WakaTime API key not configured for this user.' });
+    }
 
     const today = new Date();
     const startDate = new Date();

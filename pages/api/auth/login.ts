@@ -1,5 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-
+import { getIronSession, IronSession } from 'iron-session';
+import { sessionOptions } from '../../../lib/session';
+import bcrypt from 'bcrypt';
+import { findUserByEmailWithPassword } from '../../../lib/db';
+import { User } from '../../../types';
 
 export default async function handler(
   req: NextApiRequest,
@@ -17,7 +21,16 @@ export default async function handler(
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
+    const user = await findUserByEmailWithPassword(email);
 
+    if (user && user.password && (await bcrypt.compare(password, user.password))) {
+      const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
+        req,
+        res,
+        sessionOptions
+      );
+      session.user = {
+        _id: user._id,
         email: user.email,
         isAuthenticated: true,
       };
