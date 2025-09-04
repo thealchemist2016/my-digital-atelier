@@ -1,8 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getIronSession } from 'iron-session';
-import { sessionOptions } from '../../lib/session';
-import fs from 'fs/promises';
-import path from 'path';
+
 
 const ideasFilePath = path.join(process.cwd(), 'data', 'ideas.json');
 
@@ -24,7 +21,7 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const session = await getIronSession(req, res, sessionOptions);
+
 
   if (!session.user?.isAuthenticated) {
     return res.status(401).json({ message: 'Unauthorized' });
@@ -34,8 +31,7 @@ export default async function handler(
 
   if (req.method === 'GET') {
     try {
-      const allIdeas = await getIdeas();
-      const userIdeas = allIdeas.filter((idea: any) => idea.owner === userEmail);
+
       res.status(200).json(userIdeas);
     } catch (error) {
       console.error(error);
@@ -49,19 +45,18 @@ export default async function handler(
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
+      const client = await clientPromise;
+      const db = client.db("my-digital-atelier");
+
       const newIdea = {
-        id: new Date().toISOString(),
+
         owner: userEmail,
         idea,
         projectType,
         createdAt: new Date(),
       };
 
-      const ideas = await getIdeas();
-      ideas.push(newIdea);
-      await saveIdeas(ideas);
-
-      res.status(201).json({ message: 'Idea submitted successfully!', idea: newIdea });
+      res.status(201).json({ message: 'Idea submitted successfully!', idea: { ...newIdea, _id: result.insertedId } });
     } catch (e) {
       console.error(e);
       res.status(500).json({ message: 'Something went wrong' });

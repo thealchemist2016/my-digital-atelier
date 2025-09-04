@@ -1,8 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getIronSession } from 'iron-session';
-import { sessionOptions } from '../../../lib/session';
-import fs from 'fs/promises';
-import path from 'path';
+
 
 export default async function handler(
   req: NextApiRequest,
@@ -20,17 +17,7 @@ export default async function handler(
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    const filePath = path.join(process.cwd(), 'data', 'users.json');
-    const fileData = await fs.readFile(filePath, 'utf-8');
-    const users = JSON.parse(fileData);
 
-    const user = users.find(
-      (u: any) => u.email === email && u.password === password
-    );
-
-    if (user) {
-      const session = await getIronSession(req, res, sessionOptions);
-      session.user = {
         email: user.email,
         isAuthenticated: true,
       };

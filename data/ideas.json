@@ -32,36 +32,5 @@
       "Dashboard"
     ],
     "createdAt": "2025-09-02T19:36:36.921Z"
-  },
-  {
-    "id": "2025-09-02T19:44:09.192Z",
-    "idea": "qwrqw",
-    "name": "Michael Byrd",
-    "email": "m11504922@gmail.com",
-    "projectType": "Web App",
-    "budget": 10000,
-    "features": [
-      "User Accounts"
-    ],
-    "createdAt": "2025-09-02T19:44:09.192Z"
-  },
-  {
-    "id": "2025-09-02T19:44:24.018Z",
-    "idea": "qweQWRE",
-    "name": "Michael Byrd",
-    "email": "thealchemist405@gmail.com",
-    "projectType": "Other",
-    "budget": 19500,
-    "features": [
-      "E-commerce"
-    ],
-    "createdAt": "2025-09-02T19:44:24.018Z"
-  },
-  {
-    "id": "2025-09-03T08:18:23.558Z",
-    "owner": "test@example.com",
-    "idea": "werhgerg",
-    "projectType": "eargerg",
-    "createdAt": "2025-09-03T08:18:23.558Z"
   }
 ]

@@ -1,3 +1,4 @@
+
 import styles from './WakaTimeStats.module.css';
 import ActivityChart from './ActivityChart';
 

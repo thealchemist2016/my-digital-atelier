@@ -1,15 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getIronSession } from 'iron-session';
-import { sessionOptions } from '../../lib/session';
-import fs from 'fs/promises';
-import path from 'path';
 
-const userDbPath = path.join(process.cwd(), 'data', 'users.json');
-
-async function getUsers() {
-  const fileData = await fs.readFile(userDbPath, 'utf-8');
-  return JSON.parse(fileData);
-}
 
 export default async function handler(
   req: NextApiRequest,
@@ -20,20 +10,12 @@ export default async function handler(
     return res.status(405).end(`Method ${req.method} Not Allowed`);
   }
 
-  const session = await getIronSession(req, res, sessionOptions);
+
   if (!session.user?.isAuthenticated) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 
   try {
-    const users = await getUsers();
-    const user = users.find((u: any) => u.email === session.user?.email);
-
-    if (!user || !user.wakatimeApiKey) {
-      return res.status(400).json({ message: 'WakaTime API key not configured for this user.' });
-    }
-
-    const WAKATIME_API_KEY = user.wakatimeApiKey;
 
     const today = new Date();
     const startDate = new Date();
