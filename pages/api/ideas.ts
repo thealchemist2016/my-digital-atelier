@@ -1,18 +1,27 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getIronSession, IronSession } from 'iron-session';
-import { sessionOptions } from '../../lib/session';
-import clientPromise from '../../lib/mongodb';
-import { User } from '../../types';
+
+
+const ideasFilePath = path.join(process.cwd(), 'data', 'ideas.json');
+
+async function getIdeas() {
+  try {
+    const fileData = await fs.readFile(ideasFilePath, 'utf-8');
+    return JSON.parse(fileData);
+  } catch (error) {
+    // If the file doesn't exist, return an empty array
+    return [];
+  }
+}
+
+async function saveIdeas(ideas: any) {
+  await fs.writeFile(ideasFilePath, JSON.stringify(ideas, null, 2));
+}
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
-    req,
-    res,
-    sessionOptions
-  );
+
 
   if (!session.user?.isAuthenticated) {
     return res.status(401).json({ message: 'Unauthorized' });
@@ -22,9 +31,7 @@ export default async function handler(
 
   if (req.method === 'GET') {
     try {
-      const client = await clientPromise;
-      const db = client.db("my-digital-atelier");
-      const userIdeas = await db.collection('ideas').find({ owner: userEmail }).toArray();
+
       res.status(200).json(userIdeas);
     } catch (error) {
       console.error(error);
@@ -42,13 +49,12 @@ export default async function handler(
       const db = client.db("my-digital-atelier");
 
       const newIdea = {
+
         owner: userEmail,
         idea,
         projectType,
         createdAt: new Date(),
       };
-
-      const result = await db.collection('ideas').insertOne(newIdea);
 
       res.status(201).json({ message: 'Idea submitted successfully!', idea: { ...newIdea, _id: result.insertedId } });
     } catch (e) {

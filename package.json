@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@types/bcrypt": "^6.0.0",
-    "@types/recharts": "^1.8.29",
-    "bcrypt": "^6.0.0",
+
     "framer-motion": "^12.23.12",
     "html2canvas": "^1.4.1",
     "iron-session": "^8.0.4",
