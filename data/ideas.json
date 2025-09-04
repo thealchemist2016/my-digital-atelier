@@ -56,5 +56,12 @@
       "E-commerce"
     ],
     "createdAt": "2025-09-02T19:44:24.018Z"
+  },
+  {
+    "id": "2025-09-03T08:18:23.558Z",
+    "owner": "test@example.com",
+    "idea": "werhgerg",
+    "projectType": "eargerg",
+    "createdAt": "2025-09-03T08:18:23.558Z"
   }
 ]
