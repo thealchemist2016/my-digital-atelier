@@ -1,44 +1,62 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import fs from 'fs/promises';
-import path from 'path';
+import { getIronSession, IronSession } from 'iron-session';
+import { sessionOptions } from '../../lib/session';
+import clientPromise from '../../lib/mongodb';
+import { User } from '../../types';
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  if (req.method === 'POST') {
-    try {
-      const { idea, name, email } = req.body;
+  const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
+    req,
+    res,
+    sessionOptions
+  );
 
-      // Basic validation
-      if (!idea || !name || !email) {
+  if (!session.user?.isAuthenticated) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  const userEmail = session.user.email;
+
+  if (req.method === 'GET') {
+    try {
+      const client = await clientPromise;
+      const db = client.db("my-digital-atelier");
+      const userIdeas = await db.collection('ideas').find({ owner: userEmail }).toArray();
+      res.status(200).json(userIdeas);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: 'Something went wrong' });
+    }
+  } else if (req.method === 'POST') {
+    try {
+      const { idea, projectType } = req.body;
+
+      if (!idea || !projectType) {
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
+      const client = await clientPromise;
+      const db = client.db("my-digital-atelier");
+
       const newIdea = {
-        id: new Date().toISOString(), // Add a unique ID
+        owner: userEmail,
         idea,
-        name,
-        email,
+        projectType,
         createdAt: new Date(),
       };
 
-      const filePath = path.join(process.cwd(), 'data', 'ideas.json');
+      const result = await db.collection('ideas').insertOne(newIdea);
 
-      const fileData = await fs.readFile(filePath, 'utf-8');
-      const data = JSON.parse(fileData);
-
-      data.push(newIdea);
-
-      await fs.writeFile(filePath, JSON.stringify(data, null, 2));
-
-      res.status(201).json({ message: 'Idea submitted successfully!', idea: newIdea });
+      res.status(201).json({ message: 'Idea submitted successfully!', idea: { ...newIdea, _id: result.insertedId } });
     } catch (e) {
       console.error(e);
       res.status(500).json({ message: 'Something went wrong' });
     }
   } else {
-    res.setHeader('Allow', ['POST']);
+    res.setHeader('Allow', ['GET', 'POST']);
     res.status(405).end(`Method ${req.method} Not Allowed`);
   }
 }
