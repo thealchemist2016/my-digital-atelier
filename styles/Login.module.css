@@ -1,25 +1,29 @@
-.formStep {
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   padding: 2rem;
   background-color: var(--background-light);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
+  width: 100%;
+  max-width: 400px;
 }
 
-.input, .textarea {
+.input {
   padding: 1rem;
   background-color: var(--background-dark);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
   color: var(--text-primary);
   font-size: 1rem;
-}
-
-.textarea {
-  min-height: 150px;
-  resize: vertical;
 }
 
 .button {
@@ -38,36 +42,7 @@
   background-color: var(--secondary-accent);
 }
 
-.buttonSecondary {
-  padding: 1rem 2rem;
-  background-color: transparent;
-  color: var(--primary-accent);
-  border: 1px solid var(--primary-accent);
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  font-size: 1rem;
-  font-weight: bold;
-}
-
-.buttonSecondary:hover {
-  background-color: var(--primary-accent);
-  color: white;
-}
-
-.buttonGroup {
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-}
-
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.errorMessage {
-  color: #ff4d4d; /* A reddish color for errors */
+.error {
+  color: #ff4d4d;
   text-align: center;
 }

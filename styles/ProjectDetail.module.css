@@ -1,10 +1,7 @@
 .container {
-  padding: 4rem 2rem; /* Increased padding */
-  max-width: 900px; /* Increased max-width */
-  margin: 2rem auto; /* Added top/bottom margin */
-  background-color: var(--background-light); /* Darker background */
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-color);
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
 }
 
 .main {
@@ -16,45 +13,34 @@
 .projectImage {
   max-width: 100%;
   height: auto;
-  border-radius: var(--border-radius);
-  margin-bottom: 3rem; /* Increased margin */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Softer, larger shadow */
-  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .title {
-  font-size: clamp(2rem, 6vw, 3.5rem); /* Responsive font size */
-  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
   text-align: center;
-  font-family: var(--font-display);
-  color: var(--text-primary);
 }
 
 .description {
-  font-size: 1.1rem;
-  line-height: 1.8; /* Increased line height */
-  text-align: left; /* Left align for readability */
-  max-width: 65ch; /* Optimal reading width */
-  margin-bottom: 3rem;
-  color: var(--text-secondary);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
 .backLink {
   margin-top: 2rem;
-  align-self: flex-start; /* Align to the left */
 }
 
 .backLink a {
-  color: var(--primary-accent);
+  color: #0070f3;
   text-decoration: none;
-  font-weight: 600; /* Bolder */
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.2s ease-in-out;
+  font-weight: bold;
 }
 
 .backLink a:hover {
-  color: var(--text-primary);
-  transform: translateX(-4px); /* Move arrow on hover */
+  text-decoration: underline;
 }
