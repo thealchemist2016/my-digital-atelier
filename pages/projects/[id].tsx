@@ -53,7 +53,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
   return (
     <div className={styles.container}>
       <Head>
-        <title>{project.title} | My Portfolio</title>
+        <title>{`${project.title} | My Portfolio`}</title>
         <meta name="description" content={project.description} />
       </Head>
 
