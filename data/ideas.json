@@ -5,5 +5,38 @@
     "name": "test",
     "email": "mbyrd405@gmail.com",
     "createdAt": "2025-09-02T02:24:22.064Z"
+  },
+  {
+    "id": "2025-09-07T01:44:42.380Z",
+    "idea": "A new social media platform for pets",
+    "name": "Jules",
+    "email": "jules@example.com",
+    "createdAt": "2025-09-07T01:44:42.380Z"
+  },
+  {
+    "id": "2025-09-07T01:52:09.091Z",
+    "idea": "A new social media platform for pets",
+    "name": "Jules",
+    "email": "jules@example.com",
+    "projectType": "Web App",
+    "budget": 20000,
+    "features": [
+      "User Accounts",
+      "Dashboard"
+    ],
+    "createdAt": "2025-09-07T01:52:09.091Z"
+  },
+  {
+    "id": "2025-09-07T01:59:57.173Z",
+    "idea": "A new social media platform for pets",
+    "name": "Jules",
+    "email": "jules@example.com",
+    "projectType": "Web App",
+    "budget": 20000,
+    "features": [
+      "User Accounts",
+      "Dashboard"
+    ],
+    "createdAt": "2025-09-07T01:59:57.173Z"
   }
 ]

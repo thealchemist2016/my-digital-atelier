@@ -10,7 +10,9 @@ export default function Home() {
       <Hero />
       <ProjectShowcase />
       <AboutSection />
-      <IdeaForm />
+      <section id="idea-form">
+        <IdeaForm />
+      </section>
     </div>
   );
 }

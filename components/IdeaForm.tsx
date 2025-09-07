@@ -58,6 +58,8 @@ export default function IdeaForm() {
     setIsSubmitting(true);
     setSubmissionStatus(null);
 
+    console.log('Submitting form data:', formData);
+
     try {
       const response = await fetch('/api/ideas', {
         method: 'POST',

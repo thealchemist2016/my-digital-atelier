@@ -11,7 +11,7 @@ interface ProjectType {
 
 function ProjectCard({ project }: { project: ProjectType }) {
   return (
-    <div className={styles.projectCard}>
+    <Link href={`/projects/${project.id}`} className={styles.projectCard}>
       <img
         src={project.image}
         alt={project.title}
@@ -21,7 +21,7 @@ function ProjectCard({ project }: { project: ProjectType }) {
         <h3 className={styles.projectTitle}>{project.title}</h3>
         <p>{project.description}</p>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -43,9 +43,7 @@ export default function ProjectShowcase() {
       <h2 className={styles.title}>Selected Works</h2>
       <div className={styles.grid}>
         {projects.map((project) => (
-          <Link href={`/projects/${project.id}`} key={project.id}>
-            <ProjectCard project={project} />
-          </Link>
+          <ProjectCard project={project} key={project.id} />
         ))}
       </div>
     </section>
