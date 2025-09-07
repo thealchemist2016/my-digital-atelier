@@ -1,13 +1,11 @@
-"use client";
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
-import { useAuth } from '../context/AuthContext';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
-  const { user, logout, isLoading } = useAuth();
-
-  return (
+  const router = useRouter();
+    return (
     <motion.nav
       className={styles.navbar}
       initial={{ y: -100 }}
@@ -17,29 +15,19 @@ export default function Navbar() {
       <div className={styles.navContent}>
         <div className={styles.logo}>
           <Link href="/" legacyBehavior>
-            <a>MDA</a>
+            <a>YN.</a>
           </Link>
         </div>
-        <div className={styles.authButtons}>
-          {isLoading ? (
-            <div>Loading...</div>
-          ) : user?.isAuthenticated ? (
-            <>
-              <Link href="/ideas/new" legacyBehavior>
-                <a className={styles.button}>New Idea</a>
-              </Link>
-              <Link href="/profile" legacyBehavior>
-                <a className={styles.buttonSecondary}>Profile</a>
-              </Link>
-              <button onClick={logout} className={styles.buttonSecondary}>
-                Logout
-              </button>
-            </>
-          ) : (
-            <Link href="/login" legacyBehavior>
-              <a className={styles.button}>Login</a>
-            </Link>
-          )}
+        <div className={styles.navLinks}>
+          <Link href="#projects" legacyBehavior>
+            <a className={router.asPath === '#projects' ? styles.active : ''}>Projects</a>
+          </Link>
+          <Link href="#about" legacyBehavior>
+            <a className={router.asPath === '#about' ? styles.active : ''}>About</a>
+          </Link>
+          <Link href="#contact" legacyBehavior>
+            <a className={router.asPath === '#contact' ? styles.active : ''}>Contact</a>
+          </Link>
         </div>
       </div>
     </motion.nav>

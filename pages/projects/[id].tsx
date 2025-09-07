@@ -1,9 +1,10 @@
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
-import projects from '../../public/projects.json';
 import styles from '../../styles/ProjectDetail.module.css';
 import { GetStaticProps, GetStaticPaths } from 'next';
+import path from 'path';
+import fs from 'fs/promises';
 
 interface ProjectType {
   id: string;
@@ -16,9 +17,16 @@ interface ProjectPageProps {
   project: ProjectType;
 }
 
+async function getProjects() {
+    const filePath = path.join(process.cwd(), 'public', 'projects.json');
+    const jsonData = await fs.readFile(filePath);
+    return JSON.parse(jsonData.toString());
+}
+
 // This function tells Next.js which paths to pre-render
 export const getStaticPaths: GetStaticPaths = async () => {
-  const paths = projects.map((project) => ({
+  const projects = await getProjects();
+  const paths = projects.map((project: ProjectType) => ({
     params: { id: project.id },
   }));
 
@@ -27,7 +35,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 // This function fetches the data for a specific project
 export const getStaticProps: GetStaticProps<ProjectPageProps, { id: string }> = async ({ params }) => {
-  const project = projects.find((p) => p.id === params?.id);
+  const projects = await getProjects();
+  const project = projects.find((p: ProjectType) => p.id === params?.id);
 
   if (!project) {
     return {
