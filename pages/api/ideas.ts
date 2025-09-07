@@ -1,11 +1,14 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import fs from 'fs/promises';
-import path from 'path';
+import { getIronSession, IronSession } from 'iron-session';
+import { sessionOptions } from '../../lib/session';
+import clientPromise from '../../lib/mongodb';
+import { User } from '../../types';
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+<<<<<<< HEAD
   console.log('API route hit');
   if (req.method === 'POST') {
     console.log('Handling POST request');
@@ -16,10 +19,43 @@ export default async function handler(
       // Basic validation
       if (!idea || !name || !email) {
         console.log('Missing required fields');
+=======
+  const session: IronSession<{ user?: User & { isAuthenticated: boolean } }> = await getIronSession(
+    req,
+    res,
+    sessionOptions
+  );
+
+  if (!session.user?.isAuthenticated) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  const userEmail = session.user.email;
+
+  if (req.method === 'GET') {
+    try {
+      const client = await clientPromise;
+      const db = client.db("my-digital-atelier");
+      const userIdeas = await db.collection('ideas').find({ owner: userEmail }).toArray();
+      res.status(200).json(userIdeas);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: 'Something went wrong' });
+    }
+  } else if (req.method === 'POST') {
+    try {
+      const { idea, projectType } = req.body;
+
+      if (!idea || !projectType) {
+>>>>>>> master
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
+      const client = await clientPromise;
+      const db = client.db("my-digital-atelier");
+
       const newIdea = {
+<<<<<<< HEAD
         id: new Date().toISOString(),
         idea,
         name,
@@ -27,10 +63,16 @@ export default async function handler(
         projectType,
         budget,
         features,
+=======
+        owner: userEmail,
+        idea,
+        projectType,
+>>>>>>> master
         createdAt: new Date(),
       };
       console.log('New idea:', newIdea);
 
+<<<<<<< HEAD
       const filePath = path.join(process.cwd(), 'data', 'ideas.json');
       console.log('File path:', filePath);
 
@@ -47,13 +89,22 @@ export default async function handler(
 
       res.status(201).json({ message: 'Idea submitted successfully!', idea: newIdea });
       console.log('Sent success response');
+=======
+      const result = await db.collection('ideas').insertOne(newIdea);
+
+      res.status(201).json({ message: 'Idea submitted successfully!', idea: { ...newIdea, _id: result.insertedId } });
+>>>>>>> master
     } catch (e) {
       console.error('Error in API route:', e);
       res.status(500).json({ message: 'Something went wrong' });
     }
   } else {
+<<<<<<< HEAD
     console.log(`Method ${req.method} not allowed`);
     res.setHeader('Allow', ['POST']);
+=======
+    res.setHeader('Allow', ['GET', 'POST']);
+>>>>>>> master
     res.status(405).end(`Method ${req.method} Not Allowed`);
   }
 }
