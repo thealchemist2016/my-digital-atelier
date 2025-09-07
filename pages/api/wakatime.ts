@@ -9,7 +9,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     try {
-      const response = await fetch('https://wakatime.com/api/v1/users/current/stats/last_7_days', {
+      const today = new Date();
+      const startDate = new Date();
+      startDate.setDate(today.getDate() - 6); // 7 days ago
+
+      const start = startDate.toISOString().split('T')[0];
+      const end = today.toISOString().split('T')[0];
+
+      const response = await fetch(`https://wakatime.com/api/v1/users/current/summaries?start=${start}&end=${end}`, {
         headers: {
           'Authorization': `Basic ${Buffer.from(apiKey).toString('base64')}`
         }

@@ -27,7 +27,7 @@ def test_auth_flow(playwright):
     page.locator("button[type='submit']").click()
     expect(page).to_have_url("http://localhost:3000/dashboard")
     print("Correct login and redirect to dashboard verified.")
-    page.wait_for_timeout(5000) # Wait for stats to load
+    page.wait_for_timeout(10000) # Increased timeout to 10 seconds
 
     # Take a screenshot of the dashboard
     page.screenshot(path="jules-scratch/verification/dashboard_after_login.png")
